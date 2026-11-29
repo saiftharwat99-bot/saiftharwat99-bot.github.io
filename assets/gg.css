@@ -1,0 +1,126 @@
+/* Golden Grid page — motion "trailer" styling */
+.gg { --acc: #f5c242; --gline: #f5c242; --op: .9; }
+.gg .hl { background: var(--acc); color: #14110a; box-shadow: 0 0 60px -10px rgba(245, 194, 66, .7); }
+.gg .eyebrow { color: var(--acc); }
+.gg .eyebrow::before { background: var(--acc); }
+.gg .steps svg { color: var(--acc); }
+.gg .btn.acc { color: #14110a; }
+
+/* ---------- hero ---------- */
+.ggHero { position: relative; padding: 56px 0 30px; overflow: hidden; }
+.ggHero::before { content: ""; position: absolute; inset: -20% -10% auto; height: 80%; background: radial-gradient(ellipse at 70% 40%, rgba(245, 194, 66, .16), transparent 60%); pointer-events: none; }
+.ggHeroIn { position: relative; display: grid; grid-template-columns: 1fr 1.25fr; gap: 44px; align-items: center; }
+.ggHero h1 { font-size: clamp(40px, 6.2vw, 78px); font-weight: 800; }
+.ggHero h1 .w { display: inline-block; opacity: 0; transform: translateY(.5em) rotate(2deg); filter: blur(6px); animation: wordIn .8s cubic-bezier(.2, .8, .2, 1) forwards; animation-delay: calc(var(--i) * 90ms + 150ms); }
+@keyframes wordIn { to { opacity: 1; transform: none; filter: none; } }
+.ggHero .lead, .ggHero .buyRow, .ggHero .safe, .ggHero .eyebrow { opacity: 0; animation: fadeUp .9s ease forwards; }
+.ggHero .eyebrow { animation-delay: .05s; }
+.ggHero .lead { animation-delay: .7s; }
+.ggHero .buyRow { animation-delay: .85s; }
+.ggHero .safe { animation-delay: 1s; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* the canvas frame with rulers + HUD */
+.ggStage { position: relative; padding: 22px 0 0 22px; opacity: 0; animation: stageIn 1.1s cubic-bezier(.2, .8, .2, 1) .3s forwards; }
+html[dir="rtl"] .ggStage { padding: 22px 22px 0 0; }
+@keyframes stageIn { from { opacity: 0; transform: perspective(1200px) rotateY(-12deg) scale(.94); } to { opacity: 1; transform: none; } }
+.ggStage::before, .ggStage::after { content: ""; position: absolute; background-color: transparent; opacity: .55; }
+.ggStage::before { top: 0; left: 22px; right: 0; height: 16px; background-image: repeating-linear-gradient(90deg, var(--muted) 0 1px, transparent 1px 12px), repeating-linear-gradient(90deg, var(--muted) 0 1px, transparent 1px 60px); background-size: 100% 6px, 100% 14px; background-repeat: no-repeat; background-position: bottom; }
+.ggStage::after { top: 22px; left: 0; bottom: 0; width: 16px; background-image: repeating-linear-gradient(180deg, var(--muted) 0 1px, transparent 1px 12px), repeating-linear-gradient(180deg, var(--muted) 0 1px, transparent 1px 60px); background-size: 6px 100%, 14px 100%; background-repeat: no-repeat; background-position: right; }
+html[dir="rtl"] .ggStage::before { left: 0; right: 22px; }
+html[dir="rtl"] .ggStage::after { left: auto; right: 0; background-position: left; }
+.ggCanvas { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid #3a3320; box-shadow: 0 40px 120px -40px rgba(245, 194, 66, .45), 0 0 0 1px rgba(245, 194, 66, .08); aspect-ratio: 1618 / 1000; background: #1b2030; }
+.ggCanvas svg { display: block; width: 100%; height: 100%; }
+.ggCorner { position: absolute; width: 18px; height: 18px; border: 2px solid var(--acc); z-index: 2; }
+.ggCorner.tl { top: 14px; left: 36px; border-right: 0; border-bottom: 0; }
+.ggCorner.br { bottom: -6px; right: -6px; border-left: 0; border-top: 0; }
+html[dir="rtl"] .ggCorner.tl { left: auto; right: 36px; border-left: 0; border-right: 2px solid var(--acc); }
+.ggHud { position: absolute; top: 36px; inset-inline-start: 36px; z-index: 3; display: flex; gap: 10px; align-items: center; background: rgba(12, 14, 20, .78); border: 1px solid rgba(245, 194, 66, .35); backdrop-filter: blur(6px); border-radius: 10px; padding: 8px 12px; font-size: 13px; direction: ltr; }
+html[dir="rtl"] .ggHud { direction: rtl; }
+.ggHud .ggNum { font-family: var(--mono); color: var(--acc); }
+.ggHud .ggName { font-weight: 700; }
+.ggHud .ggCat { color: var(--muted); font-size: 12px; border-inline-start: 1px solid #3a3a3a; padding-inline-start: 10px; }
+.ggHud.flash { animation: hud .5s ease; }
+@keyframes hud { from { transform: translateY(-6px); opacity: 0; } to { transform: none; opacity: 1; } }
+.ggLive { position: absolute; bottom: 14px; inset-inline-end: 14px; z-index: 3; font-family: var(--mono); font-size: 11px; color: #d8dbe3; background: rgba(12, 14, 20, .7); border-radius: 999px; padding: 4px 10px; display: flex; align-items: center; gap: 6px; direction: ltr; }
+.ggLive::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #ff5a4f; animation: pulse 1.4s infinite; }
+@keyframes pulse { 50% { opacity: .25; } }
+
+/* ---------- grid lines (shared) ---------- */
+.grid line, .grid path, .grid circle:not(.dot), .grid rect { fill: none; stroke: var(--gline); stroke-width: 4; opacity: var(--op); stroke-dasharray: 1; stroke-dashoffset: 1; }
+.grid .soft { opacity: calc(var(--op) * .45); }
+.grid .hot { stroke-width: 7; filter: drop-shadow(0 0 10px rgba(245,194,66,.6)); }
+.grid .fillz { fill: var(--gline); fill-opacity: 0; stroke-width: 3; }
+.grid .dot { fill: var(--gline); opacity: 0; transform-box: fill-box; transform-origin: center; }
+.grid.go line, .grid.go path, .grid.go circle:not(.dot), .grid.go rect { animation: draw 1s cubic-bezier(.65, 0, .25, 1) var(--d, 0s) forwards; }
+.grid.go .fillz { animation: draw 1s cubic-bezier(.65, 0, .25, 1) var(--d, 0s) forwards, fillIn .8s ease calc(var(--d, 0s) + .5s) forwards; }
+.grid.go .dot { animation: pop .5s cubic-bezier(.3, 1.6, .5, 1) var(--d, 0s) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes fillIn { to { fill-opacity: .1; } }
+@keyframes pop { from { opacity: 0; transform: scale(0); } to { opacity: var(--op); transform: scale(1); } }
+
+/* ---------- marquee ---------- */
+.marquee { border-block: 1px solid var(--line-c, #2b2614); background: #0d0c09; overflow: hidden; padding: 16px 0; margin-top: 40px; direction: ltr; }
+.marquee .track { display: flex; width: max-content; gap: 12px; animation: slide 45s linear infinite; }
+.marquee span { white-space: nowrap; font-family: var(--mono); font-size: 13px; letter-spacing: .06em; color: #cfc6ad; border: 1px solid #3a3320; border-radius: 999px; padding: 6px 14px; }
+.marquee span.g { color: var(--acc); border-color: rgba(245, 194, 66, .5); }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* ---------- stats ---------- */
+.ggStats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-top: 40px; }
+.ggStats div { background: var(--bg2); padding: 26px 22px; }
+.ggStats b { display: block; font-size: clamp(36px, 5vw, 56px); font-weight: 800; color: var(--acc); line-height: 1; font-family: "Plus Jakarta Sans", sans-serif; }
+.ggStats span { color: var(--muted); font-size: 14px; }
+
+/* ---------- trailer video ---------- */
+.ggVideoWrap { position: relative; margin-top: 36px; border-radius: var(--radius); overflow: hidden; border: 1px solid #3a3320; box-shadow: 0 50px 140px -50px rgba(245, 194, 66, .5); background: #000; }
+.ggVideoWrap video { display: block; width: 100%; height: auto; }
+
+/* ---------- playground ---------- */
+.ggPlayGrid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 22px; margin-top: 36px; align-items: start; }
+#ggPlay .ggCanvas { border-color: #2c2a22; }
+.ggSide { display: grid; gap: 16px; }
+.ggGroup { display: flex; flex-wrap: wrap; gap: 6px; }
+.ggGroupName { width: 100%; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+html[dir="rtl"] .ggGroupName { letter-spacing: 0; }
+.ggGroup button, .ggClear { font: inherit; font-size: 13px; color: #d9d3c2; background: var(--bg); border: 1px solid #36311f; border-radius: 999px; padding: 6px 12px; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+.ggGroup button:hover { border-color: var(--acc); }
+.ggGroup button.on { background: var(--acc); color: #14110a; border-color: var(--acc); font-weight: 700; }
+.ggTools { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 6px; border-top: 1px solid var(--line); }
+.ggSw { display: flex; gap: 6px; }
+.ggSw button { width: 24px; height: 24px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0; }
+.ggSw button.on { border-color: #fff; }
+.ggOp { flex: 1; min-width: 100px; accent-color: var(--acc); }
+.ggMeta { color: var(--muted); font-size: 13px; }
+.ggMeta b { color: var(--acc); }
+
+/* ---------- what's inside ---------- */
+.ggCats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 36px; }
+.ggCats .card { padding: 20px; }
+.ggCats b { font-size: 34px; color: var(--acc); font-weight: 800; display: block; line-height: 1; }
+.ggCats h3 { margin: 8px 0 6px; font-size: 16px; }
+.ggCats p { color: var(--muted); font-size: 13px; }
+
+/* ---------- final CTA ---------- */
+.ggFinal { position: relative; overflow: hidden; }
+.ggFinal::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(245, 194, 66, .12) 1px, transparent 1px), linear-gradient(90deg, rgba(245, 194, 66, .12) 1px, transparent 1px); background-size: 60px 60px; mask-image: radial-gradient(ellipse at 50% 60%, #000, transparent 70%); -webkit-mask-image: radial-gradient(ellipse at 50% 60%, #000, transparent 70%); animation: drift 18s linear infinite; }
+@keyframes drift { to { background-position: 60px 60px; } }
+.ggFinal .wrap { position: relative; }
+.ggFinal .pr.big { display: block; margin: 10px 0 22px; }
+
+@media (max-width: 900px) {
+  .ggHeroIn, .ggPlayGrid { grid-template-columns: 1fr; }
+  .ggCats { grid-template-columns: repeat(2, 1fr); }
+  .ggStats { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .ggHud { top: 30px; inset-inline-start: 30px; font-size: 12px; padding: 6px 10px; }
+  .ggHud .ggCat { display: none; }
+  .ggCats { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ggHero h1 .w, .ggHero .lead, .ggHero .buyRow, .ggHero .safe, .ggHero .eyebrow, .ggStage { animation: none; opacity: 1; transform: none; filter: none; }
+  .grid line, .grid path, .grid circle, .grid rect { stroke-dashoffset: 0; }
+  .grid .dot { opacity: var(--op); }
+  .marquee .track, .ggFinal::before { animation: none; }
+}
