@@ -40,15 +40,27 @@
         <a class="btn" href="https://saifsarwat.gumroad.com/l/zaokis" data-gumroad-overlay-checkout="true">Get Glypho — $10</a>
         <a class="btn ghost" href="#try">Try it live</a>
       </div>
-      <ul class="chips"><li>Windows + macOS</li><li>1,500+ icons</li><li>Vector Smart Objects</li><li>Arabic search</li><li>Your own icons</li></ul>
+      <ul class="chips"><li>Windows + macOS</li><li>1,500+ icons</li><li>54 brand logos</li><li>Vector Smart Objects</li><li>Arabic search</li></ul>
     </div>
-    <div class="heroArt" aria-hidden="true">
-      <div class="orbit" id="orbit"></div>
-      <div class="bigLogo">G</div>
+    <div class="mock" aria-hidden="true">
+      <div class="mWin">
+        <div class="mBar"><i></i><i></i><i></i><span>Poster.psd @ 100%</span></div>
+        <div class="mBody">
+          <div class="mCanvas" id="mCanvas"></div>
+          <div class="mPanel">
+            <div class="mHead"><span class="logo">G</span>Glypho</div>
+            <div class="mSearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><span id="mQ"></span><b class="caret"></b></div>
+            <div class="mGrid" id="mGrid"></div>
+            <div class="mInsert">Insert</div>
+          </div>
+        </div>
+      </div>
+      <div class="mGlow"></div>
     </div>
   </div>
+  <div class="bMarquee" aria-hidden="true"><div class="track"></div><div class="track rev"></div></div>
   <div class="wrap">
-    <figure class="frame"><img src="01-library.png" width="1360" height="800" alt="Browse and search the library"></figure>
+    <div class="gStats"><div><b data-count="1500" data-suffix="+">1,500+</b><span>vector icons</span></div><div><b data-count="54" data-suffix="">54</b><span>brand logos in original colors</span></div><div><b data-count="200000" data-suffix="+">200,000+</b><span>free icons online</span></div><div><b data-count="11" data-suffix="">11</b><span>categories</span></div></div>
   </div>
 </section>
 
@@ -86,10 +98,10 @@
   <div class="wrap">
     <div class="eyebrow">TRY IT</div>
     <h2>Go ahead, play with it.</h2>
-    <p class="sub">A small sample of Glypho's icons, running right here in your browser.</p>
+    <p class="sub">All 54 brand logos plus a sample of the icons, running right here in your browser. Pick one, recolor it, resize it.</p>
     <div class="demo card">
       <div class="demoLeft">
-        <input id="q" type="search" placeholder="Search icons… (try heart, car, قلب)" autocomplete="off">
+        <input id="q" type="search" placeholder="Search… try instagram, heart, car, قلب" autocomplete="off">
         <div id="cats" class="cats"></div>
         <div id="dgrid" class="dgrid"></div>
         <div id="dempty" class="dempty" hidden>No icons match. The plugin has many more.</div>
