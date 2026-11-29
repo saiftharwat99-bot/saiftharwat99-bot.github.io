@@ -1,0 +1,84 @@
+/* Automotive course page — cinematic styling */
+.au { --acc: #8fb3ff; }
+.au .hl { background: linear-gradient(100deg, #cfe0ff, #8fb3ff 55%, #5b8cff); color: #071022; box-shadow: 0 0 60px -10px rgba(143, 179, 255, .7); }
+.au .btn.acc { color: #071022; }
+
+/* ---------- hero ---------- */
+.auHero { position: relative; min-height: min(92vh, 860px); display: flex; align-items: center; overflow: hidden; isolation: isolate; padding: 90px 0 110px; }
+.auBg { position: absolute; inset: 0; z-index: -3; }
+.auBg img { width: 100%; height: 100%; object-fit: cover; object-position: 60% center; animation: kenburns 18s ease-in-out infinite alternate; transform-origin: 65% 60%; }
+@keyframes kenburns { from { transform: scale(1.22) translateX(10%); } to { transform: scale(1.12) translateX(5.5%); } }
+.auShade { position: absolute; inset: 0; z-index: -2; background: linear-gradient(90deg, rgba(7, 11, 22, .97) 0%, rgba(7, 11, 22, .9) 38%, rgba(7, 11, 22, .45) 58%, rgba(7, 11, 22, .05) 82%), linear-gradient(0deg, var(--bg) 0%, transparent 30%); }
+html[dir="rtl"] .auShade { background: linear-gradient(270deg, rgba(7, 11, 22, .97) 0%, rgba(7, 11, 22, .9) 38%, rgba(7, 11, 22, .45) 58%, rgba(7, 11, 22, .05) 82%), linear-gradient(0deg, var(--bg) 0%, transparent 30%); }
+.auSweep { position: absolute; inset: -20% -40%; z-index: -1; background: linear-gradient(105deg, transparent 42%, rgba(220, 235, 255, .16) 49%, rgba(255, 255, 255, .28) 50%, rgba(220, 235, 255, .16) 51%, transparent 58%); animation: sweep 6.5s cubic-bezier(.6, 0, .3, 1) 1.2s infinite; transform: translateX(-60%); mix-blend-mode: screen; }
+@keyframes sweep { 0% { transform: translateX(-60%); } 45%, 100% { transform: translateX(60%); } }
+.auIn { position: relative; width: 100%; }
+.auIn > * { max-width: 540px; }
+.auIn > h1 { max-width: 780px; }
+html[dir="rtl"] .auBg img { animation-name: kenburnsR; }
+@keyframes kenburnsR { from { transform: scale(1.22) translateX(-10%); } to { transform: scale(1.12) translateX(-5.5%); } }
+.auHero h1 { font-size: clamp(40px, 6.6vw, 82px); font-weight: 800; }
+.auHero h1 .w { display: inline-block; opacity: 0; transform: translateY(.6em); filter: blur(8px); animation: auWord .9s cubic-bezier(.2, .8, .2, 1) forwards; animation-delay: calc(var(--i) * 95ms + 250ms); }
+@keyframes auWord { to { opacity: 1; transform: none; filter: none; } }
+.auHero .eyebrow, .auHero .lead, .auBadges, .auHero .buyRow, .auHero .safe { opacity: 0; animation: auUp .9s ease forwards; }
+.auHero .eyebrow { animation-delay: .1s; color: var(--acc); }
+.auHero .eyebrow::before { background: var(--acc); }
+.auHero .lead { animation-delay: .9s; color: #c3cde3; }
+.auBadges { animation-delay: 1.05s; list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.auBadges li { font-size: 13px; font-weight: 600; padding: 6px 14px; border-radius: 999px; background: rgba(143, 179, 255, .12); border: 1px solid rgba(143, 179, 255, .4); color: #dbe6ff; backdrop-filter: blur(6px); }
+.auHero .buyRow { animation-delay: 1.2s; }
+.auHero .safe { animation-delay: 1.3s; }
+@keyframes auUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.auScroll { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.auScroll span { width: 22px; height: 36px; border: 2px solid rgba(255, 255, 255, .35); border-radius: 12px; position: relative; }
+.auScroll span::after { content: ""; position: absolute; left: 50%; top: 7px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: var(--acc); animation: wheel 1.6s ease-in-out infinite; }
+@keyframes wheel { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(12px); } }
+
+/* ---------- shared bits (stats + video, same look as Golden Grid) ---------- */
+.ggStats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.ggStats div { background: var(--bg2); padding: 26px 22px; }
+.ggStats b { display: block; font-size: clamp(34px, 5vw, 54px); font-weight: 800; color: var(--acc); line-height: 1; font-family: "Plus Jakarta Sans", sans-serif; }
+.ggStats b i { font-style: normal; }
+.ggStats span { color: var(--muted); font-size: 14px; }
+.ggVideoWrap { position: relative; margin-top: 36px; border-radius: var(--radius); overflow: hidden; border: 1px solid #2a3a5c; box-shadow: 0 50px 140px -50px rgba(143, 179, 255, .55); background: #000; }
+.ggVideoWrap video { display: block; width: 100%; height: auto; }
+
+/* ---------- process timeline ---------- */
+.tl { list-style: none; padding: 0; margin: 40px 0 0; position: relative; display: grid; gap: 14px; }
+.tl::before { content: ""; position: absolute; top: 10px; bottom: 10px; inset-inline-start: 27px; width: 2px; background: linear-gradient(180deg, var(--acc), rgba(143, 179, 255, .1)); border-radius: 2px; }
+.tl li { position: relative; display: flex; gap: 22px; align-items: flex-start; padding: 18px 22px 18px 0; }
+html[dir="rtl"] .tl li { padding: 18px 0 18px 22px; }
+.tlN { flex: none; width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; font-family: var(--mono); font-weight: 600; color: #071022; background: linear-gradient(140deg, #dbe6ff, var(--acc)); box-shadow: 0 0 0 6px var(--bg), 0 10px 30px -10px rgba(143, 179, 255, .8); position: relative; z-index: 1; }
+.tl h3 { margin-top: 4px; }
+.tl p { color: var(--muted); margin-top: 6px; }
+.tl li.rv { transform: translateX(-30px); }
+html[dir="rtl"] .tl li.rv { transform: translateX(30px); }
+.tl li.rv.in { transform: none; }
+
+.auFor { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.auFor li { font-size: 14px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: #c9d4ef; }
+
+/* ---------- final CTA ---------- */
+.auFinal { position: relative; overflow: hidden; isolation: isolate; }
+.auFinalBg { position: absolute; inset: 0; z-index: -1; opacity: .28; }
+.auFinalBg img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.8) blur(1px); }
+.auFinal::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at 50% 50%, rgba(7, 11, 22, .55), var(--bg) 75%); }
+.auFinal .pr.big { display: block; margin: 10px 0 22px; }
+
+@media (max-width: 900px) { .ggStats { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) {
+  .auHero { min-height: auto; padding: 60px 0 100px; }
+  .auBg img, html[dir="rtl"] .auBg img { object-position: 70% center; animation: kenburnsM 18s ease-in-out infinite alternate; }
+  @keyframes kenburnsM { from { transform: scale(1.15); } to { transform: scale(1.02); } }
+  .auIn > h1 { max-width: none; }
+  .auShade, html[dir="rtl"] .auShade { background: linear-gradient(0deg, var(--bg) 4%, rgba(7, 11, 22, .82) 45%, rgba(7, 11, 22, .55) 100%); }
+  .tl::before { inset-inline-start: 21px; }
+  .tlN { width: 44px; height: 44px; border-radius: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auBg img, .auSweep, .auScroll span::after { animation: none; }
+  .auHero h1 .w, .auHero .eyebrow, .auHero .lead, .auBadges, .auHero .buyRow, .auHero .safe { animation: none; opacity: 1; transform: none; filter: none; }
+}
+
+html[dir="rtl"] .ggStats b { direction: ltr; text-align: right; }
+

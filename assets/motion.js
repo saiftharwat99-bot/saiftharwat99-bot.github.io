@@ -3,7 +3,7 @@
   "use strict";
   if (!("IntersectionObserver" in window)) return;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var sel = ".sec .eyebrow, .sec h2, .sec .sub, .sec .card, .sec .frame, .sec .steps li, .sec details, .ggStats > div, .ggVideoWrap, .final h2, .final p, .final .btn, .final .pr, .about .avatar";
+  var sel = ".sec .eyebrow, .sec h2, .sec .sub, .sec .card, .sec .frame, .sec .steps li, .sec details, .ggStats > div, .gStats > div, .ggVideoWrap, .tl li, .bMarquee, .final h2, .final p, .final .btn, .final .pr, .about .avatar";
   var els = document.querySelectorAll(sel);
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
