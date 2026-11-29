@@ -15,8 +15,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/landing.css">
 <link rel="stylesheet" href="assets/store.css">
+<link rel="stylesheet" href="assets/gg.css">
 </head>
-<body class="store prodPage" style="--acc:#f5c242">
+<body class="store prodPage gg" style="--acc:#f5c242">
 <header class="nav">
   <div class="wrap navIn">
     <a class="brand" href="index-ar.html"><span class="logo st">ST</span><span class="brandTxt">Saif Tharwat</span></a><span class="crumb">/ Golden Grid</span>
@@ -25,44 +26,88 @@
   </div>
 </header>
 <main>
-<section class="hero">
+<section class="ggHero" id="ggHero">
   <div class="gridBg" aria-hidden="true"></div>
-  <div class="wrap pHero">
+  <div class="wrap ggHeroIn">
     <div>
-      <div class="eyebrow">بلجن فوتوشوب · 33 جريد</div>
-      <h1>33 جريد لفوتوشوب. <span class="hl">بضغطة واحدة.</span></h1>
-      <p class="lead">أعمدة، النسبة الذهبية، مقاسات السوشيال الآمنة، أيزومتريك ومنظور، مع معاينة مباشرة على مقاس التصميم.</p>
-      <div class="buyRow">
-        <span class="pr big">20$ <s>50$</s></span>
-        <a class="btn acc" href="https://saifsarwat.gumroad.com/l/gbuakt" data-gumroad-overlay-checkout="true">اشتري Golden Grid</a>
-      </div>
-      <p class="safe start">سعر الإطلاق — الخصم بيتطبّق في صفحة الدفع.</p>
+      <div class="eyebrow">بلجن فوتوشوب · 33 جريد · معاينة مباشرة</div>
+      <h1><span class="w" style="--i:0">33</span> <span class="w" style="--i:1">جريد</span> <span class="w" style="--i:2">لفوتوشوب.</span> <span class="w hl" style="--i:4">بضغطة واحدة.</span></h1>
+      <p class="lead">أعمدة، النسبة الذهبية، مقاسات السوشيال، أيزومتريك ومنظور. اختار الجريد، شوفه على تصميمك على طول، وارجع صمّم.</p>
+      <div class="buyRow"><span class="pr big">20$ <s>50$</s></span><a class="btn acc" href="https://saifsarwat.gumroad.com/l/gbuakt" data-gumroad-overlay-checkout="true">اشتري Golden Grid</a></div>
+      <p class="safe start">سعر الإطلاق: الخصم بيتطبّق في صفحة الدفع.</p>
     </div>
-    <figure class="frame"><img src="assets/gg-2.jpg" width="1600" height="900" alt="Golden Grid"></figure>
+    <div class="ggStage">
+      <span class="ggCorner tl" aria-hidden="true"></span><span class="ggCorner br" aria-hidden="true"></span>
+      <div class="ggHud" aria-live="polite"><span class="ggNum">01</span><span class="ggName"></span><span class="ggCat"></span></div>
+      <div class="ggCanvas"></div>
+      <div class="ggLive">معاينة مباشرة</div>
+    </div>
   </div>
-  <div class="wrap"><dl class="specs"><div><dt>الجريدات</dt><dd>33</dd></div><div><dt>محتاج</dt><dd>فوتوشوب 2023 (24)+</dd></div><div><dt>النوع</dt><dd>بلجن ccx.</dd></div><div><dt>التسطيب</dt><dd>دبل كليك</dd></div></dl></div>
+  <div class="marquee" aria-hidden="true"><div class="track"><span>Columns</span><span>Rows</span><span>Modular</span><span>Baseline</span><span>Editorial</span><span>Hero</span><span>Split 60/40</span><span>Split 70/30</span><span>IG Post</span><span>Story</span><span>Reel</span><span>Carousel</span><span>IG 3×1</span><span>IG 3×2</span><span>LinkedIn</span><span>Squares</span><span>Isometric</span><span>Triangles</span><span>Hexagons</span><span>Dot Grid</span><span>Polar</span><span>Circles</span><span>Rule of Thirds</span><span class="g">Golden Ratio</span><span class="g">Golden+</span><span>Fifths</span><span>Grid 4×4</span><span>Cross</span><span>Diagonals</span><span class="g">Golden Spiral</span><span class="g">Golden Triangles</span><span>1-Point</span><span>2-Point</span><span>Columns</span><span>Rows</span><span>Modular</span><span>Baseline</span><span>Editorial</span><span>Hero</span><span>Split 60/40</span><span>Split 70/30</span><span>IG Post</span><span>Story</span><span>Reel</span><span>Carousel</span><span>IG 3×1</span><span>IG 3×2</span><span>LinkedIn</span><span>Squares</span><span>Isometric</span><span>Triangles</span><span>Hexagons</span><span>Dot Grid</span><span>Polar</span><span>Circles</span><span>Rule of Thirds</span><span class="g">Golden Ratio</span><span class="g">Golden+</span><span>Fifths</span><span>Grid 4×4</span><span>Cross</span><span>Diagonals</span><span class="g">Golden Spiral</span><span class="g">Golden Triangles</span><span>1-Point</span><span>2-Point</span></div></div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="ggStats"><div><b data-count="33">33</b><span>جريد جاهز</span></div><div><b data-count="5">5</b><span>أقسام</span></div><div><b data-count="6">6</b><span>وحدات قياس</span></div><div><b data-count="50">50</b><span>إعداد محفوظ</span></div></div>
+  </div>
+</section>
+
+<section class="sec" id="trailer">
+  <div class="wrap">
+    <div class="eyebrow">التريلر</div>
+    <h2>شوفه وهو شغال.</h2>
+    <p class="sub">77 ثانية. كل جريد بضغطة.</p>
+    <div class="ggVideoWrap"><video id="ggVideo" src="assets/golden-grid-promo.mp4" poster="assets/gg-2.jpg" muted loop playsinline controls preload="metadata"></video></div>
+  </div>
+</section>
+
+<section class="sec" id="try">
+  <div class="wrap" id="ggPlay">
+    <div class="eyebrow">جرّبه</div>
+    <h2>ركّب الجريدات واتفرج عليها بتترسم.</h2>
+    <p class="sub">دوس على أي جريد، وركّب أكتر من واحد. دي معاينة في المتصفح، والبلجن بيستخدم مقاس تصميمك الحقيقي.</p>
+    <div class="ggPlayGrid">
+      <div class="ggCanvas"></div>
+      <div class="ggSide">
+        <div class="ggBtns ggSide"></div>
+        <div class="ggTools">
+          <span class="ggMeta">اللون</span>
+          <div class="ggSw"><button type="button" data-c="#f5c242" style="background:#f5c242" aria-label="#f5c242" class="on"></button><button type="button" data-c="#ffffff" style="background:#ffffff" aria-label="#ffffff"></button><button type="button" data-c="#36d6ff" style="background:#36d6ff" aria-label="#36d6ff"></button><button type="button" data-c="#ff5fa2" style="background:#ff5fa2" aria-label="#ff5fa2"></button><button type="button" data-c="#7cff8a" style="background:#7cff8a" aria-label="#7cff8a"></button></div>
+          <input class="ggOp" type="range" min="20" max="100" value="90" aria-label="opacity">
+          <button type="button" class="ggClear">امسح</button>
+          <span class="ggMeta"><b class="ggCount">0</b> شغال</span>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="sec">
   <div class="wrap">
     <div class="eyebrow">جوه البلجن</div>
     <h2>33 جريد في 5 أقسام.</h2>
-    <div class="feats"><div class="card feat"><h3>Layout (8)</h3><p>Columns, Rows, Modular, Baseline, Editorial, Hero, Split 60/40, Split 70/30</p></div><div class="card feat"><h3>Social (7)</h3><p>IG Post, Story, Reel, Carousel, IG 3×1, IG 3×2, LinkedIn</p></div><div class="card feat"><h3>Geometry (7)</h3><p>Squares, Isometric, Triangles, Hexagons, Dot Grid, Polar, Circles</p></div><div class="card feat"><h3>Composition (9)</h3><p>Rule of Thirds, Golden Ratio, Golden+, Fifths, Grid 4×4, Cross, Diagonals, Golden Spiral, Golden Triangles</p></div><div class="card feat"><h3>Perspective (2)</h3><p>1-Point, 2-Point</p></div></div>
+    <div class="ggCats"><div class="card"><b>8</b><h3>تخطيط</h3><p>Columns, Rows, Modular, Baseline, Editorial, Hero, 60/40, 70/30</p></div><div class="card"><b>7</b><h3>سوشيال</h3><p>IG Post, Story, Reel, Carousel, IG 3×1, IG 3×2, LinkedIn</p></div><div class="card"><b>7</b><h3>هندسي</h3><p>Squares, Isometric, Triangles, Hexagons, Dot Grid, Polar, Circles</p></div><div class="card"><b>9</b><h3>تكوين</h3><p>Thirds, Golden Ratio, Golden+, Fifths, 4×4, Cross, Diagonals, Spiral, Golden Triangles</p></div><div class="card"><b>2</b><h3>منظور</h3><p>1-Point, 2-Point</p></div></div>
   </div>
 </section>
+
 <section class="sec">
-  <div class="wrap two">
-    <div>
-      <h2 class="h3">المميزات</h2>
-      <ul class="steps"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>معاينة مباشرة على مقاس التصميم</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>جايدز فوتوشوب أو لير ملوّن</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>طبّقه على التصميم، أو التحديد، أو لير، أو كل الآرت بوردز، أو كل الملفات المفتوحة</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>6 وحدات: px وmm وcm وin وpt و%</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>هوامش لكل جنب أو مربوطة، مع إطار اختياري</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>اللون، وسُمك الخط، والشفافية</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>احفظ لحد 50 إعداد، وصدّرهم واستوردهم JSON</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>تصدير SVG و8 قوالب بضغطة</li></ul>
-    </div>
-    <div class="card">
-      <h3>التسطيب</h3>
-      <p class="sub sm">دوس دبل كليك على Golden-Grid.ccx، اختار Install في Creative Cloud، وبعدين افتح Plugins › Golden Grid.</p>
-      <div class="buyRow"><span class="pr big">20$ <s>50$</s></span><a class="btn acc" href="https://saifsarwat.gumroad.com/l/gbuakt" data-gumroad-overlay-checkout="true">اشتري Golden Grid</a></div>
-    </div>
+  <div class="wrap">
+    <div class="eyebrow">المميزات</div>
+    <h2>تحكّم كامل وقت ما تحتاجه.</h2>
+    <div class="feats four"><div class="card feat"><h3>معاينة مباشرة</h3><p>شوف أي جريد على مقاس تصميمك الحقيقي قبل ما تطبّقه.</p></div><div class="card feat"><h3>جايدز أو لير</h3><p>حط جايدز فوتوشوب حقيقية، أو ارسم الجريد على لير ملوّن.</p></div><div class="card feat"><h3>طبّقه في أي مكان</h3><p>التصميم، التحديد، لير، كل الآرت بوردز، أو كل الملفات المفتوحة.</p></div><div class="card feat"><h3>6 وحدات</h3><p>px وmm وcm وin وpt و%. طباعة أو شاشة، شغال.</p></div><div class="card feat"><h3>هوامش وإطار</h3><p>ظبّط كل جنب لوحده أو اربطهم، مع إطار اختياري.</p></div><div class="card feat"><h3>إعدادات محفوظة</h3><p>احفظ لحد 50 إعداد، وصدّرهم واستوردهم JSON.</p></div><div class="card feat"><h3>شكل الخطوط</h3><p>لون الخط وسُمكه وشفافيته.</p></div><div class="card feat"><h3>تصدير SVG</h3><p>و8 قوالب جاهزة تبدأ منها بضغطة.</p></div></div>
+    <div class="card" style="margin-top:20px"><h3>المتطلبات والتسطيب</h3><p class="sub sm">فوتوشوب 2023 (إصدار 24) أو أحدث، ويندوز أو ماك. دوس دبل كليك على Golden-Grid.ccx، اختار Install في Creative Cloud، وبعدين افتح Plugins › Golden Grid.</p></div>
   </div>
 </section>
+
+<section class="final ggFinal">
+  <div class="wrap">
+    <h2>كل تصميم حلو بيبدأ بخط.</h2>
+    <p>خد الـ 33 جريد النهارده.</p>
+    <span class="pr big">20$ <s>50$</s></span>
+    <a class="btn acc" href="https://saifsarwat.gumroad.com/l/gbuakt" data-gumroad-overlay-checkout="true">اشتري Golden Grid</a>
+  </div>
+</section>
+
 <section class="sec">
   <div class="wrap">
     <div class="eyebrow">كل المنتجات</div>
@@ -101,6 +146,8 @@
     <p class="tm">© 2026 سيف ثروت. الدفع عن طريق Gumroad.</p>
   </div>
 </footer>
+<script src="assets/motion.js"></script>
 <script src="https://gumroad.com/js/gumroad.js"></script>
+<script src="assets/gg.js"></script>
 </body>
 </html>
