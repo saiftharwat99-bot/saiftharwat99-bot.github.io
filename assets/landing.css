@@ -250,3 +250,7 @@ html[dir="rtl"] .view { display: inline-block; }
 @media (max-width: 900px) { .gStats { grid-template-columns: 1fr 1fr; } .mock { max-width: 520px; } }
 @media (max-width: 600px) { .mBody { grid-template-columns: 1fr 128px; height: 230px; } .mGrid { grid-template-columns: repeat(3, 1fr); } .mTile:nth-child(n+10) { display: none; } .bChip em { display: none; } .bChip { padding: 8px; } }
 @media (prefers-reduced-motion: reduce) { .mock, .mTile, .placed { animation: none; } .bMarquee .track { animation: none; } }
+
+/* promo video on the Glypho page */
+.ggVideoWrap { position: relative; margin-top: 36px; border-radius: var(--radius); overflow: hidden; border: 1px solid #26324f; box-shadow: 0 50px 140px -50px var(--glow); background: #000; }
+.ggVideoWrap video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }

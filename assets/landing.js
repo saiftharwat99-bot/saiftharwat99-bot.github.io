@@ -117,6 +117,12 @@
     nums.forEach(function (n) { io.observe(n); });
   }
 
+  // ---------- promo video: play while on screen ----------
+  var pv = $("promoVideo");
+  if (pv && "IntersectionObserver" in window && !reduce) {
+    new IntersectionObserver(function (e) { if (e[0].isIntersecting) { var p = pv.play(); if (p && p.catch) p.catch(function () {}); } else pv.pause(); }, { threshold: 0.5 }).observe(pv);
+  }
+
   // ---------- live demo ----------
   var grid = $("dgrid");
   if (!grid) return;
